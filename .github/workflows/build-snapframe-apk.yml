@@ -30,7 +30,9 @@ jobs:
             "build-tools;35.0.0"
 
       - name: Extract Android source
-        run: unzip -q SNAPFRAME-1.1-Android-Source.zip -d build-source
+        run: |
+          unzip -q SNAPFRAME-1.1-Android-Source.zip -d build-source
+          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }' build-source/SnapFrame-Android/app/build.gradle.kts
 
       - name: Create Gradle wrapper
         run: |
